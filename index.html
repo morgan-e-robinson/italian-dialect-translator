@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Italian Dialect Translator</title>
+  <style>
+    :root {
+      --italy-green: #008C45;
+      --italy-white: #ffffff;
+      --italy-red: #CD212A;
+      --soft-gray: #f4f4f4;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--soft-gray);
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(
+        to right,
+        var(--italy-green),
+        var(--italy-white),
+        var(--italy-red)
+      );
+      color: black;
+      padding: 30px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin-bottom: 5px;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 25px;
+      background: var(--italy-white);
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      font-weight: bold;
+      margin-top: 15px;
+      display: block;
+      color: var(--italy-green);
+    }
+
+    select, textarea, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    button {
+      background: var(--italy-green);
+      color: white;
+      border: none;
+      margin-top: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #006f36;
+    }
+
+    .box {
+      margin-top: 25px;
+      padding: 18px;
+      background: #f9f9f9;
+      border-left: 6px solid var(--italy-green);
+      border-radius: 6px;
+    }
+
+    .box h3 {
+      color: var(--italy-green);
+      margin-top: 0;
+    }
+
+    .history {
+      margin-top: 30px;
+      padding: 20px;
+      background: #fff7f7;
+      border-left: 6px solid var(--italy-red);
+      border-radius: 6px;
+    }
+
+    .history h3 {
+      color: var(--italy-red);
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Italian Dialect Translator</h1>
+  <p>Translate Italian dialects ↔ English and explore their history</p>
+</header>
+
+<main>
+
+  <label for="direction">Translation direction</label>
+  <select id="direction">
+    <option value="toEnglish">Dialect → English</option>
+    <option value="fromEnglish">English → Dialect</option>
+  </select>
+
+  <label for="dialect">Choose a dialect</label>
+  <select id="dialect">
+    <option value="sicilian">Sicilian</option>
+    <option value="neapolitan">Neapolitan</option>
+    <option value="venetian">Venetian</option>
+  </select>
+
+  <label for="inputText">Enter text</label>
+  <textarea id="inputText" rows="4" placeholder="Try: 'comu si' or 'how are you'"></textarea>
+
+  <button onclick="translateText()">Translate</button>
+
+  <div class="box">
+    <h3>Translation</h3>
+    <p id="translationOutput">—</p>
+  </div>
+
+  <div class="history">
+    <h3>Dialect History</h3>
+    <p id="historyOutput">Select a dialect to learn its history.</p>
+  </div>
+
+</main>
+
+<script>
+  const translations = {
+    sicilian: {
+      "comu si": "how are you",
+      "bongiornu": "good morning",
+      "assai": "very"
+    },
+    neapolitan: {
+      "comme staje": "how are you",
+      "buongiorno": "good morning",
+      "guaglione": "boy"
+    },
+    venetian: {
+      "come te sì": "how are you",
+      "bon dì": "good day",
+      "xe": "is"
+    }
+  };
+
+  const histories = {
+    sicilian:
+      "Sicilian developed from Latin and was influenced by Greek, Arabic, Norman French, and Spanish rule. It is one of the oldest Romance languages and played a key role in medieval Italian literature.",
+
+    neapolitan:
+      "Neapolitan evolved from Vulgar Latin with strong Greek, Spanish, and French influence. It has a deep musical and oral tradition and is recognized by UNESCO as a distinct linguistic system.",
+
+    venetian:
+      "Venetian developed independently from Tuscan Italian and served as the administrative and trade language of the Venetian Republic, spreading across the Adriatic region."
+  };
+
+  function translateText() {
+    const dialect = document.getElementById("dialect").value;
+    const direction = document.getElementById("direction").value;
+    const input = document.getElementById("inputText").value.toLowerCase().trim();
+
+    let output = "Translation not found. Try a common phrase.";
+
+    if (direction === "toEnglish") {
+      output = translations[dialect][input] || output;
+    } else {
+      for (let phrase in translations[dialect]) {
+        if (translations[dialect][phrase] === input) {
+          output = phrase;
+          break;
+        }
+      }
+    }
+
+    document.getElementById("translationOutput").innerText = output;
+    document.getElementById("historyOutput").innerText = histories[dialect];
+  }
+</script>
+
+</body>
+</html>
